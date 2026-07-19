@@ -1,25 +1,25 @@
-# 📊 Atividade 01 – Modelagem Inicial do Banco de Dados (VibeMecanic)
+#  Atividade 01 – Modelagem Inicial do Banco de Dados (VibeMecanic)
 
 Este documento apresenta a especificação e modelagem completa de dados do sistema **VibeMecanic**, projetado para a gestão otimizada de oficinas mecânicas. Ele contém a definição de entidades, atributos, relacionamentos com cardinalidades explicadas, regras de negócio refinadas e a validação do banco de dados na Terceira Forma Normal (3FN), atendendo rigorosamente a todos os requisitos solicitados.
 
 ---
 
-## 📐 1. Levantamento de Entidades e Atributos
+##  1. Levantamento de Entidades e Atributos
 
-### 📋 Mecanico
+###  Mecanico
 * `id` (Código identificador único) — **PK**
 * `nome` (Nome completo)
 * `especialidade` (Área de atuação do mecânico)
 * `email` (E-mail para login)
 * `senha` (Senha de acesso)
 
-### 👥 Cliente
+### Cliente
 * `id` (Código identificador único) — **PK**
 * `nome` (Nome completo do cliente)
 * `telefone` (Contato telefônico)
 * `cpf` (Cadastro de Pessoa Física)
 
-### 🚗 Veiculo
+### Veiculo
 * `chassi` (Código único do chassi do veículo) — **PK**
 * `placa` (Placa do veículo)
 * `modelo` (Modelo do carro)
@@ -27,7 +27,7 @@ Este documento apresenta a especificação e modelagem completa de dados do sist
 * `ano` (Ano de fabricação)
 * `cliente_id` (Chave estrangeira do dono) — **FK**
 
-### 📄 Ordem_Servico
+###  Ordem_Servico
 * `id` (Número da ordem de serviço) — **PK**
 * `data_abertura` (Data de entrada do veículo)
 * `stats` (Status da OS: "Em Aberto", "Em Execução", "Finalizada")
@@ -35,19 +35,19 @@ Este documento apresenta a especificação e modelagem completa de dados do sist
 * `veiculo_chassi` (Identificação do veículo atendido) — **FK**
 * `mecanico_id` (Identificação do mecânico responsável) — **FK**
 
-### ⚙️ Peca (Catálogo)
+### Peca (Catálogo)
 * `id` (Código de barras/identificador do item) — **PK**
 * `nome` (Nome da peça)
 * `preco` (Preço de custo)
 * `preco_venda` (Preço cobrado ao cliente)
 * `Quantidade_estoque` (Quantidade física em estoque)
 
-### 🛠️ Servico (Catálogo de Mão de Obra)
+### Servico (Catálogo de Mão de Obra)
 * `id` (Código do tipo de serviço) — **PK**
 * `descricao` (Nome do serviço prestado)
 * `valor_mao_obra` (Valor cobrado pela execução do serviço)
 
-### 💳 Pagamento (Fluxo Financeiro)
+### Pagamento (Fluxo Financeiro)
 * `id` (Código identificador do pagamento) — **PK**
 * `valor` (Valor total pago)
 * `metodo_pagamento` (PIX, Cartão de Crédito, Cartão de Débito, Dinheiro)
@@ -55,18 +55,18 @@ Este documento apresenta a especificação e modelagem completa de dados do sist
 * `status_pagamento` (Pendente, Aprovado, Cancelado)
 * `os_id` (Identificador da OS correspondente) — **FK, UNIQUE**
 
-### 🔗 os_pecas (Tabela Intermediária - Itens da OS)
+###  os_pecas (Tabela Intermediária - Itens da OS)
 * `os_id` (Identificador da OS correspondente) — **PK, FK**
 * `peca_id` (Identificador da peça utilizada) — **PK, FK**
 * `quantidade` (Volume utilizado daquela peça)
 
-### 🔗 os_servicos (Tabela Intermediária - Serviços da OS)
+###  os_servicos (Tabela Intermediária - Serviços da OS)
 * `os_id` (Identificador da OS correspondente) — **PK, FK**
 * `servico_id` (Identificador do serviço prestado) — **PK, FK**
 
 ---
 
-## 🔑 2. Definição das Chaves e Relacionamentos
+##  2. Definição das Chaves e Relacionamentos
 
 * **Cliente possui Veiculo:**
     * **PK:** `cliente.id`
@@ -136,7 +136,7 @@ flowchart TD
 
 ---
 
-## 🗄️ 6. Script DDL (MySQL) para Criação do Banco
+##  6. Script DDL (MySQL) para Criação do Banco
 
 Use o script SQL completo abaixo para estruturar o seu banco no MySQL Workbench:
 
@@ -258,7 +258,7 @@ CREATE TABLE IF NOT EXISTS os_servicos(
 
 ---
 
-## 🔍 7. Validação da Modelagem (Revisão das 3 Formas Normais)
+## 7. Validação da Modelagem (Revisão das 3 Formas Normais)
 
 * **Primeira Forma Normal (1FN):** Todos os atributos são atômicos (valores indivisíveis). Não existem campos multivalorados compostos.
 * **Segunda Forma Normal (2FN):** O banco de dados está na 1FN e todas as colunas que não pertencem à chave primária dependem integralmente da chave primária (sem dependências parciais).
