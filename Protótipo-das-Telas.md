@@ -1,5 +1,5 @@
 # Página de Cadastro
-&emsp;A página contém um formulário responsável pelo levantamento dos dados do usuário, como nome, cpf, e-mail e senha. As informações serão processadas pelo sistema e devolverão uma resposta baseada na singulariade da credencial inserida pelo usuário.\
+&emsp;A página contém um formulário responsável pelo levantamento dos dados do usuário, como nome, CPF, e-mail e senha. As informações serão processadas pelo sistema e devolverão uma resposta baseada na singulariade da credencial inserida pelo usuário.\
 &emsp;Os campos de texto têm o papel de captar os dados, enquanto a função associada ao botão de nome "Cadastrar-se" encarrega-se do envio dos dados para processos do sistema. Caso haja êxito, haverá um redirecionamento à página "Login".
 ![Página de Cadastro](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/CADASTRO(1).png)
 
