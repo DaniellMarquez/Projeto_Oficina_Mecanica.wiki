@@ -6,7 +6,7 @@
 
 
 ## Integrantes
-**Diana Lys Batista e Daniel Marques Junior**
+**Diana Lys Batista e Daniel Marques da Silva Oliveira Junior**
 
 ---
 
