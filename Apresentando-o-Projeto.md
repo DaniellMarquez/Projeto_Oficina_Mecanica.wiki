@@ -40,7 +40,7 @@ Dessa forma, o sistema busca centralizar as informações da oficina, reduzir er
 ## Tecnologias Utilizadas
 
 * **Backend:** FastAPI e Python
-* **Frontend:** HTML5 e CSS3
+* **Frontend:** React
 * **Banco de Dados:** MySQL
 
 ---
