@@ -34,7 +34,7 @@
 
 ## Tecnologias Utilizadas
 * **Backend:** FastAPI e Python
-* **Frontend:** HTML5, CSS3 e JavaScript Vanilla
+* **Frontend:** HTML5 e CSS3
 * **Banco de Dados:** MySQL
 
 
@@ -63,14 +63,12 @@ A tela do cliente permite:
 ### 3. Tela de Gerenciamento da Oficina
 
 &emsp;A tela de gerenciamento é destinada aos usuários responsáveis pela administração do sistema e permite:
-* Cadastrar e gerenciar clientes;
 * Cadastrar e gerenciar funcionários;
 * Cadastrar veículos e associá-los aos clientes;
 * Gerenciar catálogo de serviços;
 * Cadastrar e atualizar peças do estoque;
 * Controlar quantidade disponível de peças;
-* Realizar e acompanhar agendamentos;
-* Criar e gerenciar ordens de serviço;
+* Gerenciar ordens de serviço;
 * Consultar pagamentos realizados;
 * Acompanhar informações operacionais da oficina.
 
@@ -78,18 +76,15 @@ A tela do cliente permite:
 ### 4. Tela de Veículos
 
 &emsp;A tela de veículos permite:
-
 * Cadastrar novos veículos;
 * Associar veículos aos clientes;
 * Consultar informações como chassi, placa, marca, modelo e ano;
 * Visualizar histórico de serviços realizados;
 * Acompanhar agendamentos vinculados ao veículo.
 
-
 ### 5. Tela de Ordem de Serviço
 
 &emsp;A tela de ordem de serviço permite:
-
 * Criar novos atendimentos;
 * Registrar a descrição do serviço solicitado;
 * Informar data de abertura e fechamento;
@@ -100,11 +95,9 @@ A tela do cliente permite:
 * Calcular o valor total do atendimento;
 * Adicionar observações sobre o serviço.
 
-
 ### 6. Tela Financeira
 
 &emsp;A tela financeira permite:
-
 * Registrar pagamentos realizados pelos clientes;
 * Informar valor pago;
 * Registrar método de pagamento utilizado;
@@ -120,7 +113,6 @@ A tela do cliente permite:
 * Cadastrar peças utilizadas pela oficina;
 * Consultar informações das peças;
 * Controlar quantidade disponível;
-* Registrar marca e fabricante;
 * Visualizar preços de compra e venda;
 * Acompanhar peças utilizadas nas ordens de serviço.
 
@@ -129,7 +121,7 @@ Fluxo Geral do Sistema
 &emsp;O fluxo principal do sistema ocorre da seguinte maneira:
 
 ``` Fluxo
-O cliente é cadastrado no sistema.
+O cliente se cadastra no sistema.
 O veículo é registrado e associado ao cliente proprietário.
 O cliente pode realizar um agendamento para atendimento do veículo.
 O funcionário responsável recebe a ordem de serviço correspondente.
