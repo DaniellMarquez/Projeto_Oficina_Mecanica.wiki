@@ -357,13 +357,3 @@ CREATE TABLE os_servicos(
         REFERENCES servico(id)
 );
 ```
-
----
-
-## 6. ## Validação da Modelagem (Revisão das 3 Formas Normais)
-
-&emsp;A estrutura do banco de dados do VibeMechanics foi desenvolvida seguindo os princípios da normalização até a Terceira Forma Normal (3FN), garantindo consistência, integridade e redução de redundâncias nos dados armazenados.
-
-* **Primeira Forma Normal (1FN):** Todas as tabelas possuem chave primária e todos os atributos armazenam valores atômicos (indivisíveis), sem grupos repetitivos ou campos multivalorados. Informações como clientes, funcionários, veículos, serviços, peças, agendamentos e pagamentos são armazenadas em entidades independentes, evitando duplicidade de dados.
-* **Segunda Forma Normal (2FN):** O banco encontra-se na 1FN e todos os atributos que não fazem parte da chave primária dependem integralmente da chave da respectiva tabela. Nas tabelas associativas (`os_pecas` e `os_servicos`), os atributos dependem da chave composta formada pelas chaves estrangeiras, eliminando dependências parciais.
-* **Terceira Forma Normal (3FN):** Não existem dependências transitivas entre os atributos. Cada informação é armazenada apenas na entidade à qual pertence. Os dados dos clientes permanecem exclusivamente na tabela `cliente`, os dados dos funcionários em `funcionario`, as informações dos veículos em `veiculo`, os serviços em `servico`, as peças em `peca`, os agendamentos em `agendamento`, e os pagamentos em `pagamento`. As relações Muitos-para-Muitos foram normalizadas por meio das tabelas intermediárias `os_pecas` e `os_servicos`, enquanto a separação da entidade `pagamento` da `ordem_servico` garante uma relação 1:1 sem redundância de informações financeiras. Dessa forma, toda a modelagem mantém a integridade referencial, reduz a duplicação de dados e facilita futuras manutenções e expansões do sistema.
