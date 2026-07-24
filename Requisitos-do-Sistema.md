@@ -1,36 +1,70 @@
-# 📋 Requisitos do Sistema - VibeMecanic
-
-##  Informações do Projeto
-* **Nome do projeto:** VibeMecanic
-* **Integrantes da equipe:** Daniel Marques, Diana Lys
-* **Tema escolhido:** Sistema para Oficina Mecânica
-* **Objetivo do sistema:** Satisfazer as necessidades de controle de clientes e estoque de uma oficina.
-* **Tecnologias utilizadas:** FastAPI, Python.
+# 📋 Requisitos do Sistema - VibeMechanics
 
 ---
 
-## Funcionamento do Sistema
-O mecânico poderá no sistema cadastrar peças, editar e excluir itens do sistema, além de cadastrar clientes.
+## 📌 Informações do Projeto
+
+* **Nome do projeto:** VibeMechanics
+* **Integrantes da equipe:** Daniel Marques da Silva Oliveira Junior, Diana Lys Batista
+* **Tema escolhido:** Sistema Integrado para Gerenciamento de Oficina Mecânica
+* **Objetivo do sistema:** Centralizar, organizar e otimizar os processos administrativos, operacionais e financeiros da oficina, com controle total sobre clientes, veículos, estoque e ordens de serviço.
+* **Tecnologias utilizadas:** Python, FastAPI, HTML5, CSS3, JavaScript e MySQL.
 
 ---
 
-##  Requisitos Funcionais (RF)
-1. **RF01 – Cadastro de veículos:** Permitir o registro de veículos no sistema.
-2. **RF02 – Cadastro de usuários:** Permitir o cadastro de novos usuários/funcionários.
-3. **RF03 – Gerenciamento de peças:** Controlar o fluxo e estoque de peças da oficina.
-4. **RF04 – Criação de relatório:** Gerar relatórios de serviços e peças utilizadas.
-5. **RF05 – Consulta de histórico:** Permitir a busca por serviços realizados anteriormente.
-6. **RF06 – Adicionar carros:** Vincular carros específicos aos clientes e ordens de serviço.
-7. **RF07 – Cálculo automático:** Calcular automaticamente o valor total somando peças e serviços.
-8. **RF08 – Excluir peças:** Permitir a remoção de peças do estoque/sistema.
-9. **RF09 – Adicionar peças:** Permitir o cadastro e entrada de novas peças.
-10. **RF10 – Cadastro de serviços:** Registrar os tipos de serviços e mão de obra oferecidos.
+## ⚙️ Funcionamento do Sistema
+
+> O sistema permite que mecânicos, operadores financeiros e administradores realizem cadastros de clientes, veículos e peças, editem e excluam itens do estoque, gerenciem agendamentos e acompanhem Ordens de Serviço desde a recepção técnica até a finalização do pagamento no caixa.
 
 ---
 
-## Requisitos Não Funcionais (RNF)
-1. **RNF01 – Desempenho:** A API deve ser rápida e responder às requisições com baixo tempo de resposta.Com até 5 segundos
-2. **RNF02 - Tempo de Resposta:** O sistema deve carregar a listagem de Ordens de Serviço em menos de 2 segundos, mesmo que existam mais de 10.000 registros no banco de dados.
-3. **RNF03 - Responsividade Web:** A interface web do sistema deve ser totalmente responsiva, adaptando-se perfeitamente a diferentes resoluções de ecrãs de computadores
-4. **RNF04 – Disponibilidade do usuário:** O sistema deve estar sempre disponível e acessível quando os funcionários precisarem.
-5. **RNF05 – Validação de dados:** Garantir que todas as entradas passem por validação estrita para evitar ataques de vírus, injeções de código e vulnerabilidades.
+## ⚙️ Requisitos Funcionais (RF)
+
+### 1. Cadastro de Veículos
+> **RF01:** O sistema deve permitir o registro e gerenciamento dos veículos (chassi, placa, marca, modelo e ano).
+
+### 2. Cadastro de Usuários
+> **RF02:** O sistema deve permitir o cadastro e perfilamento de usuários em diferentes papéis (*Clientes*, *Mecânicos*, *Funcionários* e *Operadores Financeiros*).
+
+### 3. Gerenciamento de Peças
+> **RF03:** O sistema deve controlar o fluxo de estoque de peças, permitindo consulta de saldo, preço de custo e preço de venda em tempo real.
+
+### 4. Criação de Relatórios
+> **RF04:** O sistema deve gerar relatórios gerenciais e consolidados de serviços executados, peças consumidas e faturamento do caixa.
+
+### 5. Consulta de Histórico
+> **RF05:** O sistema deve permitir a busca e consulta do histórico completo de manutenções e Ordens de Serviço realizadas anteriormente para cada veículo ou cliente.
+
+### 6. Vinculação de Veículos
+> **RF06:** O sistema deve permitir vincular um ou mais veículos a seus respectivos proprietários (clientes) e associá-los às Ordens de Serviço abertas.
+
+### 7. Cálculo Automático
+> **RF07:** O sistema deve calcular automaticamente o valor total da Ordem de Serviço somando o valor dos serviços (mão de obra) com o valor total das peças utilizadas.
+
+### 8. Exclusão de Peças
+> **RF08:** O sistema deve permitir a remoção ou desativação de peças do catálogo e estoque do sistema.
+
+### 9. Entrada e Cadastro de Peças
+> **RF09:** O sistema deve permitir o cadastro de novas peças e o registro de entrada de saldos no estoque.
+
+### 10. Cadastro de Serviços
+> **RF10:** O sistema deve permitir o cadastro de tipos de serviços e tabelar seus respectivos valores de mão de obra.
+
+---
+
+## 🔒 Requisitos Não-Funcionais (RNF)
+
+### 1. Desempenho (Performance)
+> O tempo de resposta do sistema para operações do dia a dia (como busca de veículos, consulta de estoque ou abertura de Ordem de Serviço) não deve ultrapassar **2 segundos** sob carga normal de uso.
+
+### 2. Segurança e Autenticação
+> As senhas de todos os usuários (Clientes, Mecânicos, Operadores e Funcionários) devem ser criptografadas no banco de dados utilizando algoritmos de *hashing* seguros (ex: **bcrypt**). Além disso, a comunicação com a API deve utilizar tokens de autenticação (ex: **JWT**).
+
+### 3. Integridade e Consistência de Dados
+> O banco de dados deve garantir o cumprimento das propriedades **ACID** nas transações do sistema, assegurando que o abatimento de estoque e a geração do débito no pagamento ocorram de forma atômica (ou ambas são concluídas com sucesso, ou a operação é completamente revertida).
+
+### 4. Usabilidade (Usability)
+> A interface do sistema deve ser intuitiva e responsiva, permitindo que operadores e mecânicos realizem suas tarefas operacionais básicas com no máximo **5 cliques** a partir do menu principal e sem a necessidade de treinamentos extensos.
+
+### 5. Disponibilidade (Availability)
+> O sistema deve manter uma taxa de disponibilidade de **90%** durante o horário comercial da oficina (segunda a sábado, das 07h às 19h), garantindo que as operações de caixa e recepção não sejam interrompidas.
