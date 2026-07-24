@@ -1,6 +1,6 @@
 #  Modelagem Inicial do Banco de Dados (VibeMechanics)
 
-&emsp;Este documento apresenta a especificação e modelagem completa de dados do sistema **VibeMechanics**, projetado para a gestão otimizada de oficinas mecânicas. Ele contém a definição de entidades, atributos, relacionamentos e suas cardinalidades, regras de negócio e a validação do banco de dados na Terceira Forma Normal (3FN), atendendo rigorosamente a todos os requisitos solicitados.
+&emsp;Este documento apresenta a especificação e modelagem completa de dados do sistema **VibeMechanics**, projetado para a gestão otimizada de oficinas mecânicas. Ele contém a definição de entidades, atributos, relacionamentos, suas cardinalidades e as regras de negócio, atendendo rigorosamente a todos os requisitos solicitados.
 
 ---
 
