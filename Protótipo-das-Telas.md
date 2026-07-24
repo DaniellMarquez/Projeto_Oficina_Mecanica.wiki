@@ -10,9 +10,12 @@
 ![Página de Login](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/ENTRADA.png)
 
 # Recuperação de senha
-&emsp;Ao selecionar o link "Esqueci minha senha", o usuário será redirecionado a formulários que orientaram sua recuperação da conta. 
+&emsp;Ao selecionar o link "Esqueci minha senha", o usuário será redirecionado a formulários que orientaram sua recuperação da conta.
+## Etapa de associação. 
 ![Etapa 1](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/LOGIN%20-%20Senha1.png)
+## Etapa de autenticação.
 ![Etapa 2](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/LOGIN%20-%20Senha2.png)
+## Etapa de alteração.
 ![Etapa 3](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/LOGIN%20-%20Senha3.png)
 
 
