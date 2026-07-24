@@ -7,7 +7,7 @@
 &emsp;Esta é um formulário, similarmente à página anterior, o mesmo recebe os dados do usuário, processa e compara à credenciais já cadastradas no sistema.\
 &emsp;Em caso do usuário não possuir uma conta, será necessário visitar a página anterior. A ação poderá ser tomada através do botão de nome "Criar conta".\
 &emsp;Assumindo que o usuário já possui uma conta, a função que compreende a autenticidade está associada ao botão de nome "Avançar", onde, quando pressionado, avaliará o sucesso da operação. Ao fim do processo, sem falhas, o redirecionamento à página inicial do site será feito. Enquanto, na necessidade de alteração do valor da senha, o link sob o texto "Esqueci minha senha", redirecionará o usuário para um formulário que verificará sua identidade, para então ter acesso à sessão. 
-![Página de Login](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/LOGIN.png)
+![Página de Login](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/ENTRADA.png)
 
 # Página Inicial
 &emsp;A página principal contém seu conteúdo entre um cabecalho e um rodapé. O cabeçalho possui um botão, à esquerda extrema, que apresenta um iconograma que suspende o sentido de mais. E, de forma simétrica ao posicionamento do elemento anterior, há o ícone do usuário da sessão, à direita extrema. Enquanto, o rodapé é dividido em três blocos distintos, contendo um dedicado à sintetização da história da empresa, o seguinte dedicado à links úteis na navegação do site, e, por fim, dados de contato para com o estabelecimento e local do mesmo.\
@@ -21,7 +21,7 @@
 
 ### Veículos (Menu)
 &emsp;A página permite que o usuário cadastre novos veículos ou consulte os veículos já registrados em sua conta.
-![Veículos - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/VE%C3%8DCULOS-%20Cadastro%20(Cliente).png)
+![Veículos - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/VE%C3%8DCULOS-%20Cadastro%20(Menu).png)
 
 ### Serviços (Menu)
 &emsp;A página permite que o usuário tenha conhecimento dos serviços registrados em sua conta.
@@ -57,7 +57,7 @@
 ### Cadastro de Veículos
 ![Veículos - Cadastro](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/VE%C3%8DCULOS-%20Cadastro.png)
 ### Cadastro de Equipe
-![Equipe - Cadastro](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/EQUIPE-%20Cadastro.png)
+![Equipe - Cadastro](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/FUNC-%20Cadastro.png)
 ### Cadastro de Serviços
 ![Serviços - Cadastro](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/SERVI%C3%87OS%20-%20Cadastro.png)
 
