@@ -132,7 +132,8 @@ Fluxo Geral do Sistema
 
 O fluxo principal do sistema ocorre da seguinte maneira:
 
-```O cliente é cadastrado no sistema.\
+``` Fluxo
+O cliente é cadastrado no sistema.\
 O veículo é registrado e associado ao cliente proprietário.\
 O cliente pode realizar um agendamento para atendimento do veículo.\
 O funcionário responsável recebe a ordem de serviço correspondente.\
@@ -141,6 +142,7 @@ Durante o serviço, podem ser adicionadas peças utilizadas e serviços realizad
 As peças utilizadas são relacionadas ao estoque da oficina.\
 O valor total da ordem de serviço é calculado considerando os serviços e peças utilizados.\
 Após a conclusão do atendimento, o pagamento é registrado no sistema.\
-O histórico do veículo e dos serviços realizados permanece armazenado para consultas futuras.```
+O histórico do veículo e dos serviços realizados permanece armazenado para consultas futuras.
+```
 
 Dessa forma, o VibeMechanics mantém o controle completo dos processos da oficina, desde a entrada do veículo até a finalização financeira do atendimento.
