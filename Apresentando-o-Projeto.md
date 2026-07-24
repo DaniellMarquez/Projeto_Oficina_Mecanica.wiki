@@ -8,6 +8,7 @@
 ## Integrantes
 **Diana Lys Batista e Daniel Marques Junior**
 
+---
 
 ## Objetivo do Sistema
 
