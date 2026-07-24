@@ -29,7 +29,7 @@
 
 # Formulário de Agendamento
 &emsp;O formulário será aberto automaticamente após a escolha na página inicial, à menos que o cliente não esteja conectado à sua conta, no caso em especial, seria redirecionado ao login antes que tenha acesso ao agendamento, pois dados do usuário são necessários para a operação, como sua identidade associada à conta e veículos cadastrados por ele.
-![Formulário de Agendamento](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/AGENDAMENTO.png)
+![Formulário de Agendamento](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/FORMULARIO.png)
 
 # Dashboard
 &emsp;O dashboard, reúne operações do sistema e traduz dados em estatísticas para melhor visualização e controle do sistema por parte dos operadores do site, como empregados.\
