@@ -134,7 +134,7 @@ flowchart TD
     subgraph Atores ["Atores & Cadastros Base"]
         C[Cliente]
         V[Veiculo]
-        M[Mecanico]
+        F[Funcionario]
     end
 
     subgraph Operacao ["Núcleo Transacional (OS)"]
@@ -155,7 +155,7 @@ flowchart TD
     %% Fluxo de Dependências limpo (Sem Cruzamentos)
     C -->|1:N| V
     V -->|1:N| OS
-    M -->|1:N| OS
+    F -->|1:N| OS
     
     OS -->|1:1 UNIQUE| PAG
     
