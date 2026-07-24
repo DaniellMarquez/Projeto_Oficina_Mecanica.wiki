@@ -1,5 +1,5 @@
 # Bem-vindo à Wiki do projeto VibeMechanics!
 
-&emsp;O sistema permite que clientes e veículos sejam cadastrados, ordens de serviço sejam abertas por mecânicos responsáveis, peças e serviços sejam associados à manutenção e, por fim, a associação do usuário ao nétodo de pagamento facilite o encerramento.
+&emsp;O agregado de páginas busca sintetizar o objetivo do projeto **VibeMechanics**. O site corresponde a uma oficina e medeia a entrada de dados por parte dos usuários do sistema, sejam clientes, funcionários, e, principalmente, o administrador, o qual possui o controle absoluto dos registros.
 
-&emsp;Use a barra lateral para navegar entre os tópicos do projeto.
+&emsp;**Use a barra lateral para navegar entre os tópicos do projeto.**
