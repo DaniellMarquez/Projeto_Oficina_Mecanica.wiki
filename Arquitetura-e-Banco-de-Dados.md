@@ -4,88 +4,126 @@ Este documento apresenta a especificação e modelagem completa de dados do sist
 
 ---
 
-##  1. Levantamento de Entidades e Atributos
-
-###  Mecanico
-* `id` (Código identificador único) — **PK**
-* `nome` (Nome completo)
-* `especialidade` (Área de atuação do mecânico)
-* `email` (E-mail para login)
-* `senha` (Senha de acesso)
+## 1. Levantamento de Entidades e Atributos
 
 ### Cliente
-* `id` (Código identificador único) — **PK**
+* `id` (Código identificador único do cliente) — PK
 * `nome` (Nome completo do cliente)
-* `telefone` (Contato telefônico)
-* `cpf` (Cadastro de Pessoa Física)
+* `cpf` (Cadastro de Pessoa Física do cliente)
+* `email` (E-mail para acesso ao sistema)
+* `senha` (Senha de autenticação)
+
+### Funcionario
+* `id` (Código identificador único do funcionário) — PK
+* `nome` (Nome completo do funcionário)
+* `cpf` (Cadastro de Pessoa Física do funcionário)
+* `telefone` (Número de contato)
+* `estado_civil` (Estado civil do funcionário)
+* `endereco` (Endereço residencial)
+* `cargo` (Função exercida na oficina)
+* `email` (E-mail para acesso ao sistema)
+* `senha` (Senha de autenticação)
 
 ### Veiculo
-* `chassi` (Código único do chassi do veículo) — **PK**
+* `chassi` (Código único de identificação do veículo) — PK
 * `placa` (Placa do veículo)
-* `modelo` (Modelo do carro)
-* `marca` (Fabricante)
+* `marca` (Fabricante do veículo)
+* `modelo` (Modelo do veículo)
 * `ano` (Ano de fabricação)
-* `cliente_id` (Chave estrangeira do dono) — **FK**
+* `cliente_id` (Identificação do proprietário do veículo) — FK
 
-###  Ordem_Servico
-* `id` (Número da ordem de serviço) — **PK**
-* `data_abertura` (Data de entrada do veículo)
-* `stats` (Status da OS: "Em Aberto", "Em Execução", "Finalizada")
-* `valor_total` (Soma automática de peças e mão de obra)
-* `veiculo_chassi` (Identificação do veículo atendido) — **FK**
-* `mecanico_id` (Identificação do mecânico responsável) — **FK**
-
-### Peca (Catálogo)
-* `id` (Código de barras/identificador do item) — **PK**
-* `nome` (Nome da peça)
-* `preco` (Preço de custo)
-* `preco_venda` (Preço cobrado ao cliente)
-* `Quantidade_estoque` (Quantidade física em estoque)
-
-### Servico (Catálogo de Mão de Obra)
-* `id` (Código do tipo de serviço) — **PK**
-* `descricao` (Nome do serviço prestado)
+### Servico (Catálogo de Serviços)
+* `id` (Código identificador do serviço) — PK
+* `descricao` (Descrição do serviço realizado)
 * `valor_mao_obra` (Valor cobrado pela execução do serviço)
 
+### Peca (Controle de Estoque)
+* `id` (Código identificador da peça) — PK
+* `nome` (Nome da peça)
+* `marca` (Marca da peça)
+* `fabricante` (Fabricante da peça)
+* `preco_compra` (Valor pago pela oficina)
+* `preco_venda` (Valor cobrado ao cliente)
+* `quantidade_estoque` (Quantidade disponível em estoque)
+
+### Agendamento
+* `id` (Código identificador do agendamento) — PK
+* `veiculo_chassi` (Identificação do veículo agendado) — FK
+* `data_agendamento` (Data marcada para atendimento)
+* `status` (Situação do agendamento: Agendado, Cancelado, Realizado)
+
+### Ordem_Servico
+* `id` (Número identificador da ordem de serviço) — PK
+* `descricao_servico` (Descrição do serviço solicitado)
+* `data_abertura` (Data de entrada do veículo)
+* `data_fechamento` (Data de conclusão do serviço)
+* `status` (Situação da OS: Em andamento, Finalizada)
+* `valor_total` (Valor total dos serviços e peças utilizadas)
+* `observacoes` (Informações adicionais sobre o serviço)
+* `veiculo_chassi` (Identificação do veículo atendido) — FK
+* `funcionario_id` (Identificação do funcionário responsável) — FK
+
 ### Pagamento (Fluxo Financeiro)
-* `id` (Código identificador do pagamento) — **PK**
-* `valor` (Valor total pago)
-* `metodo_pagamento` (PIX, Cartão de Crédito, Cartão de Débito, Dinheiro)
-* `data_pagamento` (Data da transação)
-* `status_pagamento` (Pendente, Aprovado, Cancelado)
-* `os_id` (Identificador da OS correspondente) — **FK, UNIQUE**
+id (Código identificador do pagamento) — PK
+valor (Valor total pago)
+* `metodo_pagamento` (Forma de pagamento utilizada)
+* `data_pagamento` (Data da realização do pagamento)
+* `status_pagamento` (Situação do pagamento)
+* `os_id` (Identificação da ordem de serviço relacionada) — FK, UNIQUE
 
-###  os_pecas (Tabela Intermediária - Itens da OS)
-* `os_id` (Identificador da OS correspondente) — **PK, FK**
-* `peca_id` (Identificador da peça utilizada) — **PK, FK**
-* `quantidade` (Volume utilizado daquela peça)
+### os_pecas (Tabela Intermediária - Peças utilizadas na Ordem de Serviço)
+* `os_id` (Identificação da ordem de serviço) — PK, FK
+* `peca_id` (Identificação da peça utilizada) — PK, FK
+* `quantidade` (Quantidade da peça utilizada no serviço)
 
-###  os_servicos (Tabela Intermediária - Serviços da OS)
-* `os_id` (Identificador da OS correspondente) — **PK, FK**
-* `servico_id` (Identificador do serviço prestado) — **PK, FK**
+### os_servicos (Tabela Intermediária - Serviços realizados na Ordem de Serviço)
+* `os_id` (Identificação da ordem de serviço) — PK, FK
+* `servico_id` (Identificação do serviço realizado) — PK, FK
 
----
 
-##  2. Definição das Chaves e Relacionamentos
+2. Definição das Chaves e Relacionamentos
 
-* **Cliente possui Veiculo:**
-    * **PK:** `cliente.id`
-    * **FK:** `veiculo.cliente_id` (aponta para `cliente.id`)
-* **Mecanico executa Ordem_Servico:**
-    * **PK:** `mecanico.id`
-    * **FK:** `Ordem_Servico.mecanico_id` (aponta para `mecanico.id`)
-* **Veiculo recebe Ordem_Servico:**
-    * **PK:** `veiculo.chassi`
-    * **FK:** `Ordem_Servico.veiculo_chassi` (aponta para `veiculo.chassi`)
-* **Ordem_Servico possui Pagamento:**
-    * **PK:** `pagamento.id`
-    * **FK:** `pagamento.os_id` (aponta para `Ordem_Servico.id` - Relação 1:1 garantida pela restrição UNIQUE)
-* **Ordem_Servico utiliza Peca (via `os_pecas`):**
-    * **FK 1:** `os_pecas.os_id` (aponta para `Ordem_Servico.id`)
-    * **FK 2:** `os_pecas.peca_id` (aponta para `peca.id`)
-* **Ordem_Servico contém Servico (via `os_servicos`):**
-    * **FK 1:** `os_servicos.os_id` (aponta para `Ordem_Servico.id`)
-    * **FK 2:** `os_servicos.servico_id` (aponta para `servico.id`)
+Cliente possui Veiculo:
+PK: cliente.id
+FK: veiculo.cliente_id (aponta para cliente.id)
+Relacionamento: 1:N
+Um cliente pode possuir vários veículos, mas cada veículo pertence a apenas um cliente.
+
+Veiculo recebe Ordem_Servico:
+PK: veiculo.chassi
+FK: ordem_servico.veiculo_chassi (aponta para veiculo.chassi)
+Relacionamento: 1:N
+Um veículo pode possuir várias ordens de serviço, mas cada ordem pertence a um único veículo.
+
+Funcionario executa Ordem_Servico:
+PK: funcionario.id
+FK: ordem_servico.funcionario_id (aponta para funcionario.id)
+Relacionamento: 1:N
+Um funcionário pode ser responsável por várias ordens de serviço, mas uma ordem possui apenas um responsável.
+
+Veiculo possui Agendamento:
+PK: veiculo.chassi
+FK: agendamento.veiculo_chassi (aponta para veiculo.chassi)
+Relacionamento: 1:N
+Um veículo pode possuir vários agendamentos, mas cada agendamento pertence a um único veículo.
+
+Ordem_Servico possui Pagamento:
+PK: pagamento.id
+FK: pagamento.os_id (aponta para ordem_servico.id)
+Relacionamento: 1:1
+Cada ordem de serviço possui um único pagamento, garantido pela restrição UNIQUE em os_id.
+
+Ordem_Servico utiliza Peca (via os_pecas):
+FK 1: os_pecas.os_id (aponta para ordem_servico.id)
+FK 2: os_pecas.peca_id (aponta para peca.id)
+Relacionamento: N:N
+Uma ordem de serviço pode utilizar várias peças e uma peça pode ser utilizada em várias ordens de serviço.
+
+Ordem_Servico contém Servico (via os_servicos):
+FK 1: os_servicos.os_id (aponta para ordem_servico.id)
+FK 2: os_servicos.servico_id (aponta para servico.id)
+Relacionamento: N:N
+Uma ordem de serviço pode possuir vários serviços e um serviço pode estar presente em várias ordens de serviço.
 
 ---
 
