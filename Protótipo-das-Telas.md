@@ -17,7 +17,7 @@
 
 ## Aba Lateral
 &emsp;Ao selecionar o botão, à esquerda no cabeçalho, o menu será aberto, e demonstrará segmentos dedicados à veículos e serviços do cliente, assim como configurações e opções de log-out.
-![Aba Lateral - Home](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/INICIAL%20-%20MORE.png)
+![Aba Lateral - Home](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/INICIAL%20-%20More.png)
 
 ### Veículos (Menu)
 &emsp;A página permite que o usuário cadastre novos veículos ou consulte os veículos já registrados em sua conta.
