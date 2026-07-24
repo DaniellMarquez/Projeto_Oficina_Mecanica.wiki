@@ -1,84 +1,86 @@
-#  Modelagem Inicial do Banco de Dados (VibeMechanics)
+# 🚗 VibeMechanics
 
-&emsp;Este documento apresenta a especificação e modelagem completa de dados do sistema **VibeMechanics**, projetado para a gestão otimizada de oficinas mecânicas. Ele contém a definição de entidades, atributos, relacionamentos, suas cardinalidades e as regras de negócio, atendendo rigorosamente a todos os requisitos solicitados.
+O **VibeMechanics** é um sistema de gerenciamento para oficinas mecânicas, desenvolvido com o objetivo de centralizar e otimizar os principais processos administrativos, operacionais e financeiros do estabelecimento.
+
+A aplicação permite o gerenciamento completo de clientes, mecânicos, funcionários administrativos, operadores financeiros, veículos, serviços, peças em estoque, agendamentos, ordens de serviço e pagamentos. O sistema possibilita o acompanhamento dos atendimentos realizados, desde a recepção e cadastro do veículo até a manutenção técnica, cobrança no caixa e arquivamento do histórico.
 
 ---
 
-## 1. Levantamento de Entidades e Atributos
+## 👥 Integrantes
 
-### Cliente
-* `id` (Código identificador único do cliente) — PK
-* `nome` (Nome completo do cliente)
-* `cpf` (Cadastro de Pessoa Física do cliente)
-* `email` (E-mail para acesso ao sistema)
-* `senha` (Senha de autenticação)
+* **Diana Lys Batista**
+* **Daniel Marques da Silva Oliveira Junior**
 
-### Funcionario
-* `id` (Código identificador único do funcionário) — PK
-* `nome` (Nome completo do funcionário)
-* `cpf` (Cadastro de Pessoa Física do funcionário)
-* `telefone` (Número de contato)
-* `estado_civil` (Estado civil do funcionário)
-* `endereco` (Endereço residencial)
-* `cargo` (Função exercida na oficina)
-* `email` (E-mail para acesso ao sistema)
-* `senha` (Senha de autenticação)
+---
 
-### Veiculo
-* `chassi` (Código único de identificação do veículo) — PK
-* `placa` (Placa do veículo)
-* `marca` (Fabricante do veículo)
-* `modelo` (Modelo do veículo)
-* `ano` (Ano de fabricação)
-* `cliente_id` (Identificação do proprietário do veículo) — FK
+## 🎯 1. Apresentação e Objetivo do Sistema
 
-### Servico (Catálogo de Serviços)
-* `id` (Código identificador do serviço) — PK
-* `descricao` (Descrição do serviço realizado)
-* `valor_mao_obra` (Valor cobrado pela execução do serviço)
+O objetivo do VibeMechanics é oferecer uma solução integrada para organizar e automatizar a rotina de uma oficina mecânica.
 
-### Peca (Controle de Estoque)
-* `id` (Código identificador da peça) — PK
-* `nome` (Nome da peça)
-* `marca` (Marca da peça)
-* `fabricante` (Fabricante da peça)
-* `preco_compra` (Valor pago pela oficina)
-* `preco_venda` (Valor cobrado ao cliente)
-* `quantidade_estoque` (Quantidade disponível em estoque)
+O sistema possibilita:
+* Cadastrar colaboradores, separando suas atribuições entre área técnica (**Mecânicos**), suporte administrativo (**Funcionários**) e caixa (**Operadores Financeiros**);
+* Cadastrar clientes e vincular um ou mais veículos aos seus respectivos proprietários;
+* Armazenar dados completos dos veículos (chassi, placa, marca, modelo e ano);
+* Manter um catálogo de serviços prestados com valores de mão de obra tabelados;
+* Controlar o estoque de peças em tempo real, registrando preços de compra, preços de venda e saldo disponível;
+* Agendar atendimentos para veículos;
+* Acompanhar e gerenciar Ordens de Serviço (OS);
+* Associar mecânicos responsáveis pela execução das manutenções;
+* Dar baixa automática de peças no estoque conforme são utilizadas na OS;
+* Calcular de forma automatizada o valor total de peças e serviços de cada atendimento;
+* Permitir que o operador financeiro processe os pagamentos das Ordens de Serviço concluídas;
+* Emitir comprovantes e manter o histórico completo de atendimentos e registros de caixa.
 
-### Agendamento
-* `id` (Código identificador do agendamento) — PK
-* `veiculo_chassi` (Identificação do veículo agendado) — FK
-* `data_agendamento` (Data marcada para atendimento)
-* `status` (Situação do agendamento: Agendado, Cancelado, Realizado)
+---
 
-### Ordem_Servico
-* `id` (Número identificador da ordem de serviço) — PK
-* `descricao_servico` (Descrição do serviço solicitado)
-* `data_abertura` (Data de entrada do veículo)
-* `data_fechamento` (Data de conclusão do serviço)
-* `status` (Situação da OS: Em andamento, Finalizada)
-* `valor_total` (Valor total dos serviços e peças utilizadas)
-* `observacoes` (Informações adicionais sobre o serviço)
-* `veiculo_chassi` (Identificação do veículo atendido) — FK
-* `funcionario_id` (Identificação do funcionário responsável) — FK
+## 💻 2. Tecnologias Utilizadas
 
-### Pagamento (Fluxo Financeiro)
-id (Código identificador do pagamento) — PK
-valor (Valor total pago)
-* `metodo_pagamento` (Forma de pagamento utilizada)
-* `data_pagamento` (Data da realização do pagamento)
-* `status_pagamento` (Situação do pagamento)
-* `os_id` (Identificação da ordem de serviço relacionada) — FK, UNIQUE
+* **Backend:** Python e FastAPI
+* **Frontend:** HTML5, CSS3 e JavaScript
+* **Banco de Dados:** MySQL (v8.0+)
 
-### os_pecas (Tabela Intermediária - Peças utilizadas na Ordem de Serviço)
-* `os_id` (Identificação da ordem de serviço) — PK, FK
-* `peca_id` (Identificação da peça utilizada) — PK, FK
-* `quantidade` (Quantidade da peça utilizada no serviço)
+---
 
-### os_servicos (Tabela Intermediária - Serviços realizados na Ordem de Serviço)
-* `os_id` (Identificação da ordem de serviço) — PK, FK
-* `servico_id` (Identificação do serviço realizado) — PK, FK
+## 📱 3. Telas Principais e Fluxos de Uso
+
+### 3.1. Tela do Cliente
+* Visualizar os veículos cadastrados sob sua propriedade;
+* Acompanhar o andamento de seus veículos na oficina;
+* Consultar o histórico de Ordens de Serviço e manutenções passadas;
+* Solicitar e acompanhar agendamentos de atendimento;
+* Consultar histórico e comprovantes de pagamentos.
+
+### 3.2. Tela do Mecânico (Equipe Técnica)
+* Consultar as Ordens de Serviço atribuídas ao seu perfil técnico;
+* Registrar diagnósticos, descrições técnicas e observações do serviço;
+* Vincular peças consumidas do estoque e serviços executados na OS;
+* Alterar o status do atendimento para "Aguardando Pagamento" após concluir a manutenção.
+
+### 3.3. Tela do Operador Financeiro (Caixa / Cobrança)
+* Listar Ordens de Serviço que estão com a manutenção concluída e aguardam acerto;
+* Conferir o somatório automático do valor total (mão de obra + peças);
+* Registrar o pagamento (PIX, Cartão de Crédito, Cartão de Débito, Dinheiro);
+* Registrar a data, valor e status do pagamento;
+* Emitir o comprovante para o cliente e alterar o status da OS para "Finalizada/Paga";
+* Acompanhar o fluxo de caixa diário.
+
+### 3.4. Tela de Veículos
+* Cadastrar novos veículos associando-os aos seus donos;
+* Consultar informações de chassi, placa, marca, modelo e ano;
+* Visualizar o histórico técnico e agendamentos vinculados.
+
+### 3.5. Tela de Ordem de Serviço
+* Abertura de novos atendimentos;
+* Registro de datas de abertura e fechamento;
+* Acompanhamento de status (Em Aberto, Em Execução, Aguardando Pagamento, Finalizada);
+* Atribuição de mecânicos, peças e serviços com cálculo automatizado em tempo real.
+
+### 3.6. Tela de Estoque
+* Cadastro de peças e componentes;
+* Monitoramento de saldos de estoque e preços (custo e venda);
+* Histórico de consumo por Ordens de Serviço.
+
+---
 
 
 ## 2. Definição das Chaves e Relacionamentos
@@ -199,14 +201,26 @@ CREATE TABLE cliente(
 
 -- FUNCIONÁRIO
 
-CREATE TABLE funcionario(
+-- Tabela para a equipe técnica (Mecânicos)
+CREATE TABLE mecanico (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    telefone VARCHAR(20),
+    especialidade VARCHAR(100),
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL
+);
+
+-- Tabela para os demais funcionários (Administrativo / Recepção)
+CREATE TABLE funcionario (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
     cpf VARCHAR(14) UNIQUE NOT NULL,
     telefone VARCHAR(20),
     estado_civil VARCHAR(30),
     endereco VARCHAR(200),
-    cargo VARCHAR(50),
+    cargo VARCHAR(50) NOT NULL,
     email VARCHAR(100) UNIQUE NOT NULL,
     senha VARCHAR(255) NOT NULL
 );
