@@ -182,22 +182,3 @@
 * registrar()
 * atualizarStatus()
 * consultar()
-
-
-## Classe: Usuario (Opcional - para aplicação da Herança)
-
-### Atributos:
-* id
-* nome
-* email
-* senha
-
-### Métodos:
-* autenticar()
-* alterarSenha()
-* atualizarDados()
-
-### Herança:
-* Cliente herda de Usuario.
-* Funcionario herda de Usuario.
-* Administrador herda de Funcionario (ou diretamente de Usuario, conforme a implementação).
