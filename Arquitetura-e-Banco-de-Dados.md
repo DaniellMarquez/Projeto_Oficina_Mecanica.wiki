@@ -127,7 +127,7 @@ Uma ordem de serviço pode possuir vários serviços e um serviço pode estar pr
 
 ---
 
-## 📐 5. Diagrama de Arquitetura de Dados (Otimizado para Wiki)
+## 5. Diagrama de Arquitetura de Dados
 
 ```mermaid
 flowchart TD
