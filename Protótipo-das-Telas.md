@@ -27,10 +27,6 @@
 &emsp;A página permite que o usuário tenha conhecimento dos serviços registrados em sua conta.
 ![Veículos - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/SERVI%C3%87OS%20-%20Registros%20(Cliente).png)
 
-### Carteira (Menu)
-&emsp;A página permite que o usuário inclua, edite e exclua formas de pagamento de sua carteira virtual.
-![Carteira - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/CARTEIRA%20(Menu).png).png)
-
 # Formulário de Agendamento
 &emsp;O formulário será aberto automaticamente após a escolha na página inicial, à menos que o cliente não esteja conectado à sua conta, no caso em especial, seria redirecionado ao login antes que tenha acesso ao agendamento, pois dados do usuário são necessários para a operação, como sua identidade associada à conta e veículos cadastrados por ele.
 ![Formulário de Agendamento](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/AGENDAMENTO.png)
