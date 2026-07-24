@@ -174,7 +174,7 @@ flowchart TD
 
 ---
 
-## 4. Modelo Conceitual Lógico
+## 4. Modelo Conceitual Lógico (DER)
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/diagramaOficina.png)
 
 ##  5. Script DDL (MySQL) para Criação do Banco
