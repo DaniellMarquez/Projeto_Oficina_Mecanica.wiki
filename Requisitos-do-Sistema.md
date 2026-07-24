@@ -115,4 +115,4 @@
 ---
 
 ## 📊 Diagrama de Casos de Uso (UML / Mermaid)
-![Minha Captura de Tela](C:\Users\aluno\Pictures\Screenshots\Captura%20de%20tela%202026-07-24%20145139.png)
+![Diagrama de Casos de Uso](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/UMl.Png?raw=true)
