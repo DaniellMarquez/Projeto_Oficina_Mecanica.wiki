@@ -5,9 +5,8 @@
 &emsp;A estrutura do sistema foi modelada para garantir a organização das informações da oficina, mantendo o relacionamento entre clientes e seus veículos, funcionários responsáveis pelos atendimentos, peças utilizadas em cada serviço e serviços realizados em cada ordem de serviço.
 
 
-Integrantes
-
-Diana Lys Batista e Daniel Marques Junior
+## Integrantes
+**Diana Lys Batista e Daniel Marques Junior**
 
 
 ## Objetivo do Sistema
