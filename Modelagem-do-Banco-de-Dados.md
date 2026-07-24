@@ -1,4 +1,4 @@
-# 🚗 VibeMechanics
+#  VibeMechanics
 
 O **VibeMechanics** é um sistema de gerenciamento para oficinas mecânicas, desenvolvido com o objetivo de centralizar e otimizar os principais processos administrativos, operacionais e financeiros do estabelecimento.
 
@@ -6,14 +6,14 @@ A aplicação permite o gerenciamento completo de clientes, mecânicos, funcion�
 
 ---
 
-## 👥 Integrantes
+##  Integrantes
 
 * **Diana Lys Batista**
 * **Daniel Marques da Silva Oliveira Junior**
 
 ---
 
-## 🎯 1. Apresentação e Objetivo do Sistema
+##  1. Apresentação e Objetivo do Sistema
 
 O objetivo do VibeMechanics é oferecer uma solução integrada para organizar e automatizar a rotina de uma oficina mecânica.
 
@@ -33,7 +33,7 @@ O sistema possibilita:
 
 ---
 
-## 💻 2. Tecnologias Utilizadas
+##  2. Tecnologias Utilizadas
 
 * **Backend:** Python e FastAPI
 * **Frontend:** HTML5, CSS3 e JavaScript
@@ -41,7 +41,7 @@ O sistema possibilita:
 
 ---
 
-## 📱 3. Telas Principais e Fluxos de Uso
+##  3. Telas Principais e Fluxos de Uso
 
 ### 3.1. Tela do Cliente
 * Visualizar os veículos cadastrados sob sua propriedade;
