@@ -28,7 +28,7 @@
 ![Veículos - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/SERVI%C3%87OS%20-%20Registros%20(Cliente).png)
 
 ### Carteira (Menu)
-&emsp;A página permite que o usuário Inclua, edite e exclua forma de pagamento de sua carteira virtual.
+&emsp;A página permite que o usuário inclua, edite e exclua formas de pagamento de sua carteira virtual.
 ![Carteira - Menu](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/CARTEIRA%20(Menu).png).png)
 
 # Formulário de Agendamento
