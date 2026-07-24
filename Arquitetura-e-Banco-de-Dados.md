@@ -85,43 +85,43 @@ valor (Valor total pago)
 
 ### Cliente possui Veiculo:
 * **PK:** cliente.id
-* **FK:** veiculo.cliente_id (aponta para cliente.id)
+* **FK:** veiculo.cliente_id (aponta para `cliente.id`)
 * **Relacionamento:** 1:N
 Um cliente pode possuir vários veículos, mas cada veículo pertence a apenas um cliente.
 
 ### Veiculo recebe Ordem_Servico:
 * **PK:** veiculo.chassi
-* **FK:** ordem_servico.veiculo_chassi (aponta para veiculo.chassi)
+* **FK:** ordem_servico.veiculo_chassi (aponta para `veiculo.chassi`)
 * **Relacionamento:** 1:N
 Um veículo pode possuir várias ordens de serviço, mas cada ordem pertence a um único veículo.
 
 ### Funcionario executa Ordem_Servico:
 * **PK:** funcionario.id
-* **FK:** ordem_servico.funcionario_id (aponta para funcionario.id)
+* **FK:** ordem_servico.funcionario_id (aponta para `funcionario.id`)
 * **Relacionamento:** 1:N
 Um funcionário pode ser responsável por várias ordens de serviço, mas uma ordem possui apenas um responsável.
 
 ### Veiculo possui Agendamento:
 * **PK:** veiculo.chassi
-* **FK:** agendamento.veiculo_chassi (aponta para veiculo.chassi)
+* **FK:** agendamento.veiculo_chassi (aponta para `veiculo.chassi`)
 * **Relacionamento:** 1:N
 Um veículo pode possuir vários agendamentos, mas cada agendamento pertence a um único veículo.
 
 ### Ordem_Servico possui Pagamento:
 * **PK:** pagamento.id
-* **FK:** pagamento.os_id (aponta para ordem_servico.id)
+* **FK:** pagamento.os_id (aponta para `ordem_servico.id`)
 * **Relacionamento:** 1:1
 Cada ordem de serviço possui um único pagamento, garantido pela restrição UNIQUE em os_id.
 
-### Ordem_Servico utiliza Peca (via os_pecas):
-* **FK 1:** os_pecas.os_id (aponta para ordem_servico.id)
-* **FK 2:** os_pecas.peca_id (aponta para peca.id)
+### Ordem_Servico utiliza Peca (via `os_pecas`):
+* **FK 1:** os_pecas.os_id (aponta para `ordem_servico.id`)
+* **FK 2:** os_pecas.peca_id (aponta para `peca.id`)
 * **Relacionamento:** N:N
 Uma ordem de serviço pode utilizar várias peças e uma peça pode ser utilizada em várias ordens de serviço.
 
-### Ordem_Servico contém Servico (via os_servicos):
-* **FK 1:** os_servicos.os_id (aponta para ordem_servico.id)
-* **FK 2:** os_servicos.servico_id (aponta para servico.id)
+### Ordem_Servico contém Servico (via `os_servicos`):
+* **FK 1:** os_servicos.os_id (aponta para `ordem_servico.id`)
+* **FK 2:** os_servicos.servico_id (aponta para `servico.id`)
 * **Relacionamento:** N:N
 Uma ordem de serviço pode possuir vários serviços e um serviço pode estar presente em várias ordens de serviço.
 
