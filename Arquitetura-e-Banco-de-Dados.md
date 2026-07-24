@@ -174,7 +174,10 @@ flowchart TD
 
 ---
 
-##  6. Script DDL (MySQL) para Criação do Banco
+## 6. Modelo Conceitual Lógico
+![Diagrama Oficina]()
+
+##  7. Script DDL (MySQL) para Criação do Banco
 
 O banco de dados foi estruturado usando o script SQL abaixo:
 
@@ -357,7 +360,7 @@ CREATE TABLE os_servicos(
 
 ---
 
-## 7. Validação da Modelagem (Revisão das 3 Formas Normais)
+## 8. Validação da Modelagem (Revisão das 3 Formas Normais)
 
 * **Primeira Forma Normal (1FN):** Todos os atributos são atômicos (valores indivisíveis). Não existem campos multivalorados compostos.
 * **Segunda Forma Normal (2FN):** O banco de dados está na 1FN e todas as colunas que não pertencem à chave primária dependem integralmente da chave primária (sem dependências parciais).
