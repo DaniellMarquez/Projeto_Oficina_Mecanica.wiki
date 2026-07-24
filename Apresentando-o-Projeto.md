@@ -16,7 +16,6 @@
 
 &emsp;O sistema possibilita:
 
-* Gerenciar cadastros de clientes;
 * Cadastrar funcionários e suas informações profissionais;
 * Associar veículos aos seus respectivos proprietários;
 * Manter informações como chassi, placa, marca, modelo e ano dos veículos;
@@ -27,11 +26,9 @@
 * Criar e acompanhar ordens de serviço;
 * Associar funcionários responsáveis aos serviços realizados;
 * Registrar peças utilizadas em cada ordem de serviço;
-* Associar serviços executados aos atendimentos;
 * Calcular e armazenar o valor total dos serviços realizados;
 * Registrar pagamentos relacionados às ordens de serviço;
 * Acompanhar o status dos atendimentos e pagamentos.
-
 &emsp;Dessa forma, o sistema busca centralizar as informações da oficina, reduzir erros de controle manual, facilitar o acompanhamento dos serviços realizados e melhorar a organização dos processos administrativos e operacionais.
 
 
@@ -43,7 +40,9 @@
 
 ## Telas Principais e Fluxos
 
+
 ### 1. Tela do Cliente
+
 A tela do cliente permite:
 * Visualizar os veículos cadastrados em seu nome;
 * Acompanhar informações dos veículos;
@@ -53,20 +52,17 @@ A tela do cliente permite:
 
 
 ### 2. Tela do Funcionário
-&emsp;A tela do funcionário permite:
 
-* Consultar seus dados cadastrais;
-* Visualizar suas informações profissionais;
+&emsp;A tela do funcionário permite:
 * Acompanhar ordens de serviço atribuídas;
 * Consultar veículos em atendimento;
 * Registrar e atualizar informações dos serviços realizados;
+* Atualizar a declaração de peças atribuídas a serviços;
 * Acompanhar o andamento dos atendimentos.
-
 
 ### 3. Tela de Gerenciamento da Oficina
 
 &emsp;A tela de gerenciamento é destinada aos usuários responsáveis pela administração do sistema e permite:
-
 * Cadastrar e gerenciar clientes;
 * Cadastrar e gerenciar funcionários;
 * Cadastrar veículos e associá-los aos clientes;
