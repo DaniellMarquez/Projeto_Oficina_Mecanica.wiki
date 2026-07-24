@@ -127,7 +127,7 @@ Uma ordem de serviço pode possuir vários serviços e um serviço pode estar pr
 
 ---
 
-## 5. Diagrama de Arquitetura de Dados
+## 3. Diagrama de Arquitetura de Dados
 
 ```mermaid
 flowchart TD
@@ -174,10 +174,10 @@ flowchart TD
 
 ---
 
-## 6. Modelo Conceitual Lógico
+## 4. Modelo Conceitual Lógico
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/diagramaOficina.png)
 
-##  7. Script DDL (MySQL) para Criação do Banco
+##  5. Script DDL (MySQL) para Criação do Banco
 
 O banco de dados foi estruturado usando o script SQL abaixo:
 
@@ -360,7 +360,7 @@ CREATE TABLE os_servicos(
 
 ---
 
-## 8. Validação da Modelagem (Revisão das 3 Formas Normais)
+## 6. Validação da Modelagem (Revisão das 3 Formas Normais)
 
 * **Primeira Forma Normal (1FN):** Todos os atributos são atômicos (valores indivisíveis). Não existem campos multivalorados compostos.
 * **Segunda Forma Normal (2FN):** O banco de dados está na 1FN e todas as colunas que não pertencem à chave primária dependem integralmente da chave primária (sem dependências parciais).
