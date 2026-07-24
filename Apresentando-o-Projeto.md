@@ -1,4 +1,4 @@
-#Apresentação do Projeto
+# Apresentação do Projeto
 
 &emsp;O VibeMechanics é um sistema de gerenciamento para uma oficina mecânica, desenvolvido com o objetivo de centralizar e facilitar os principais processos administrativos, operacionais e financeiros do estabelecimento.\
 &emsp;A aplicação permite o gerenciamento de clientes, funcionários, veículos, serviços, peças em estoque, agendamentos, ordens de serviço e pagamentos. O sistema possibilita o acompanhamento completo dos atendimentos realizados, desde o cadastro do veículo até a finalização do serviço e registro financeiro.\
@@ -10,7 +10,7 @@ Integrantes
 Diana Lys Batista e Daniel Marques Junior
 
 
-##Objetivo do Sistema
+## Objetivo do Sistema
 
 O objetivo do VibeMechanics é oferecer uma solução integrada para o gerenciamento dos principais processos de uma oficina mecânica.
 
@@ -35,7 +35,7 @@ O sistema possibilita:
 Dessa forma, o sistema busca centralizar as informações da oficina, reduzir erros de controle manual, facilitar o acompanhamento dos serviços realizados e melhorar a organização dos processos administrativos e operacionais.
 
 
-##Tecnologias Utilizadas
+## Tecnologias Utilizadas
 * **Backend:** FastAPI e Python
 * **Frontend:** HTML5, CSS3 e JavaScript Vanilla
 * **Banco de Dados:** MySQL
@@ -132,7 +132,7 @@ Fluxo Geral do Sistema
 
 O fluxo principal do sistema ocorre da seguinte maneira:
 
-O cliente é cadastrado no sistema.
+``O cliente é cadastrado no sistema.
 O veículo é registrado e associado ao cliente proprietário.
 O cliente pode realizar um agendamento para atendimento do veículo.
 O funcionário responsável recebe a ordem de serviço correspondente.
@@ -141,6 +141,6 @@ Durante o serviço, podem ser adicionadas peças utilizadas e serviços realizad
 As peças utilizadas são relacionadas ao estoque da oficina.
 O valor total da ordem de serviço é calculado considerando os serviços e peças utilizados.
 Após a conclusão do atendimento, o pagamento é registrado no sistema.
-O histórico do veículo e dos serviços realizados permanece armazenado para consultas futuras.
+O histórico do veículo e dos serviços realizados permanece armazenado para consultas futuras.``
 
 Dessa forma, o VibeMechanics mantém o controle completo dos processos da oficina, desde a entrada do veículo até a finalização financeira do atendimento.
