@@ -6,7 +6,7 @@
 
 ## 1. Levantamento de Entidades e Atributos
 
-`###` Cliente
+### Cliente
 * `id` (Código identificador único do cliente) — PK
 * `nome` (Nome completo do cliente)
 * `cpf` (Cadastro de Pessoa Física do cliente)
