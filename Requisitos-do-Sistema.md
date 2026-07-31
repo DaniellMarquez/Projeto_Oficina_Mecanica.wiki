@@ -1,22 +1,6 @@
-# 📋 Requisitos e Documentação do Sistema - VibeMechanics
+#  Requisitos e Documentação do Sistema - VibeMechanics
 
-## 📌 Informações do Projeto
-
-* **Nome do projeto:** VibeMechanics
-* **Integrantes da equipe:** Daniel Marques da Silva Oliveira Junior, Diana Lys Batista
-* **Tema escolhido:** Sistema Integrado para Gerenciamento de Oficina Mecânica
-* **Objetivo do sistema:** Centralizar, organizar e otimizar os processos administrativos, operacionais e financeiros da oficina, com controle total sobre clientes, veículos, estoque e ordens de serviço.
-* **Tecnologias utilizadas:** Python, FastAPI, HTML5, CSS3, JavaScript e MySQL.
-
----
-
-## ⚙️ Funcionamento do Sistema
-
-O sistema permite que mecânicos e operadores financeiros realizem cadastros de clientes, veículos e peças, editem e excluam itens do estoque, gerenciem agendamentos e acompanhem Ordens de Serviço desde a recepção técnica até a finalização do pagamento no caixa.
-
----
-
-## ⚙️ Requisitos Funcionais (RF)
+##  Requisitos Funcionais (RF)
 
 ### 1. Cadastro de Veículos
 **RF01:** O sistema deve permitir o registro e gerenciamento dos veículos (chassi, placa, marca, modelo e ano).
@@ -50,7 +34,7 @@ O sistema permite que mecânicos e operadores financeiros realizem cadastros de 
 
 ---
 
-## 🔒 Requisitos Não-Funcionais (RNF)
+##  Requisitos Não-Funcionais (RNF)
 
 ### 1. Desempenho (Performance)
 O tempo de resposta do sistema para operações do dia a dia (como busca de veículos, consulta de estoque ou abertura de Ordem de Serviço) não deve ultrapassar 2 segundos sob carga normal de uso.
@@ -69,25 +53,25 @@ O sistema deve manter uma taxa de disponibilidade de 99,5% durante o horário co
 
 ---
 
-## 📊 Diagrama de Casos de Uso (UML / Mermaid)
+## Diagrama de Casos de Uso (UML / Mermaid)
 
 ![Diagrama de Casos de Uso](https://raw.githubusercontent.com/DaniellMarquez/Projeto_Oficina_Mecanica/main/Assets/UMl.Png)
 
 ---
 
-## 🎭 Casos de Uso (UML)
+##  Casos de Uso (UML)
 
-### 📌 Mapeamento dos Atores
+###  Mapeamento dos Atores
 
-* 👤 **Cliente:** Proprietário do veículo que consulta informações e solicita atendimentos.
-* 👨‍🔧 **Mecânico:** Profissional técnico responsável pelo cadastro de veículos, estoque, tabela de serviços e execução/registro das Ordens de Serviço (OS).
-* 💳 **Operador Financeiro:** Responsável pelo recebimento, conferência e finalização do pagamento no caixa.
+*  **Cliente:** Proprietário do veículo que consulta informações e solicita atendimentos.
+*  **Mecânico:** Profissional técnico responsável pelo cadastro de veículos, estoque, tabela de serviços e execução/registro das Ordens de Serviço (OS).
+*  **Operador Financeiro:** Responsável pelo recebimento, conferência e finalização do pagamento no caixa.
 
 ---
 
-### ⚙️ Detalhamento dos Casos de Uso (UC)
+###  Detalhamento dos Casos de Uso (UC)
 
-#### 👤 Ações do Cliente
+####  Ações do Cliente
 * **UC01 – Consultar Veículos e Histórico**
   * *Ator:* Cliente
   * *Descrição:* O cliente visualiza seus veículos cadastrados e consulta manutenções e Ordens de Serviço passadas.
@@ -112,7 +96,7 @@ O sistema deve manter uma taxa de disponibilidade de 99,5% durante o horário co
   * *Ator:* Mecânico
   * *Descrição:* Cadastra e atualiza a lista de serviços oferecidos e seus respectivos valores de mão de obra tabelados.
 
-#### 💳 Ações do Operador Financeiro
+#### Ações do Operador Financeiro
 * **UC08 – Processar Pagamento**
   * *Ator:* Operador Financeiro
   * *Descrição:* Confere o valor total automatizado (peças + mão de obra), registra a forma de pagamento (PIX, Cartão, Dinheiro) e finaliza o atendimento no caixa.
