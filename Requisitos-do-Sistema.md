@@ -79,7 +79,7 @@ O sistema deve manter uma taxa de disponibilidade de 99,5% durante o horário co
   * *Ator:* Cliente
   * *Descrição:* O cliente agenda uma data e horário para levar seu veículo à oficina.
 
-#### 👨‍🔧 Ações do Mecânico
+####  Ações do Mecânico
 * **UC03 – Cadastrar e Associar Veículo**
   * *Ator:* Mecânico
   * *Descrição:* Cadastra dados do veículo (chassi, placa, marca, modelo, ano) e o vincula ao cliente responsável.
