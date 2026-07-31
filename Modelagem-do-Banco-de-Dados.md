@@ -176,8 +176,9 @@ O banco de dados foi estruturado usando o script SQL abaixo:
 CREATE DATABASE IF NOT EXISTS Oficina;
 USE Oficina;
 
+-- =========================================================
 -- CLIENTE
-
+-- =========================================================
 CREATE TABLE cliente(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -186,7 +187,20 @@ CREATE TABLE cliente(
     senha VARCHAR(255) NOT NULL
 );
 
--- FUNCIONÁRIO
+-- =========================================================
+-- FUNCIONÁRIOS / GERENTE / MECÂNICOS
+-- =========================================================
+
+-- Tabela para Gerentes (Gestão Geral da Oficina)
+CREATE TABLE gerente (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    telefone VARCHAR(20),
+    email VARCHAR(100) UNIQUE NOT NULL,
+    senha VARCHAR(255) NOT NULL,
+    nivel_permissao VARCHAR(50) DEFAULT 'GERENTE_GERAL'
+);
 
 -- Tabela para a equipe técnica (Mecânicos)
 CREATE TABLE mecanico (
@@ -212,8 +226,9 @@ CREATE TABLE funcionario (
     senha VARCHAR(255) NOT NULL
 );
 
--- VEÍCULO
-
+-- =========================================================
+-- VEÍCULO E CATÁLOGOS
+-- =========================================================
 CREATE TABLE veiculo(
     chassi VARCHAR(30) PRIMARY KEY,
     placa VARCHAR(10) UNIQUE NOT NULL,
@@ -228,15 +243,11 @@ CREATE TABLE veiculo(
         ON DELETE CASCADE
 );
 
--- CATÁLOGO DE SERVIÇOS
-
 CREATE TABLE servico(
     id INT AUTO_INCREMENT PRIMARY KEY,
     descricao VARCHAR(200) NOT NULL,
     valor_mao_obra DECIMAL(10,2) NOT NULL
 );
-
--- PEÇAS
 
 CREATE TABLE peca(
     id INT AUTO_INCREMENT PRIMARY KEY,
@@ -248,15 +259,13 @@ CREATE TABLE peca(
     quantidade_estoque INT DEFAULT 0
 );
 
--- AGENDAMENTO
-
+-- =========================================================
+-- AGENDAMENTO E ORDEM DE SERVIÇO
+-- =========================================================
 CREATE TABLE agendamento(
     id INT AUTO_INCREMENT PRIMARY KEY,
-
     veiculo_chassi VARCHAR(30) NOT NULL,
-
     data_agendamento DATE NOT NULL,
-
     status VARCHAR(30) DEFAULT 'Agendado',
 
     CONSTRAINT fk_agendamento_veiculo
@@ -265,27 +274,18 @@ CREATE TABLE agendamento(
         ON DELETE CASCADE
 );
 
--- ORDEM DE SERVIÇO
-
 CREATE TABLE ordem_servico(
-
     id INT AUTO_INCREMENT PRIMARY KEY,
-
     descricao_servico VARCHAR(300) NOT NULL,
-
     data_abertura DATE NOT NULL,
-
     data_fechamento DATE,
-
     status VARCHAR(30) DEFAULT 'Em andamento',
-
     valor_total DECIMAL(10,2) DEFAULT 0,
-
     observacoes VARCHAR(300),
-
     veiculo_chassi VARCHAR(30),
-
-    funcionario_id INT,
+    funcionario_id INT, -- Atendente / Recepcionista que abriu a OS
+    gerente_id INT NULL, -- Gerente responsável pela aprovação
+    mecanico_id INT NULL, -- Mecânico responsável principal
 
     CONSTRAINT fk_os_veiculo
         FOREIGN KEY(veiculo_chassi)
@@ -295,56 +295,43 @@ CREATE TABLE ordem_servico(
     CONSTRAINT fk_os_funcionario
         FOREIGN KEY(funcionario_id)
         REFERENCES funcionario(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_os_gerente
+        FOREIGN KEY(gerente_id)
+        REFERENCES gerente(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_os_mecanico
+        FOREIGN KEY(mecanico_id)
+        REFERENCES mecanico(id)
         ON DELETE SET NULL
 );
 
--- PAGAMENTO
-
-CREATE TABLE pagamento(
-
-    id INT AUTO_INCREMENT PRIMARY KEY,
-
-    valor DECIMAL(10,2) NOT NULL,
-
-    metodo_pagamento VARCHAR(50) NOT NULL,
-
-    data_pagamento DATE NOT NULL,
-
-    status_pagamento VARCHAR(30) NOT NULL,
-
-    os_id INT UNIQUE,
-
-    CONSTRAINT fk_pagamento_os
-        FOREIGN KEY(os_id)
-        REFERENCES ordem_servico(id)
-        ON DELETE CASCADE
-);
-
-
--- PEÇAS UTILIZADAS EM CADA ORDEM DE SERVIÇO
-
+-- PEÇAS UTILIZADAS EM CADA OS
 CREATE TABLE os_pecas(
     os_id INT,
     peca_id INT,
     quantidade INT DEFAULT 1,
+    valor_unitario DECIMAL(10,2) NOT NULL,
 
     PRIMARY KEY(os_id, peca_id),
 
-    FOREIGN KEY(os_id)
-        REFERENCES ordem_servico(id),
+    CONSTRAINT fk_ospecas_os
+        FOREIGN KEY(os_id)
+        REFERENCES ordem_servico(id)
+        ON DELETE CASCADE,
 
-    FOREIGN KEY(peca_id)
+    CONSTRAINT fk_ospecas_peca
+        FOREIGN KEY(peca_id)
         REFERENCES peca(id)
 );
 
-
--- SERVIÇOS REALIZADOS EM CADA ORDEM
-
+-- SERVIÇOS REALIZADOS EM CADA OS (vinculado também ao mecânico que executou a tarefa)
 CREATE TABLE os_servicos(
-
     os_id INT,
-
     servico_id INT,
+    mecanico_id INT NULL,
 
     PRIMARY KEY(os_id, servico_id),
 
@@ -355,7 +342,58 @@ CREATE TABLE os_servicos(
 
     CONSTRAINT fk_osservico_servico
         FOREIGN KEY(servico_id)
-        REFERENCES servico(id)
+        REFERENCES servico(id),
+
+    CONSTRAINT fk_osservico_mecanico
+        FOREIGN KEY(mecanico_id)
+        REFERENCES mecanico(id)
+        ON DELETE SET NULL
+);
+
+-- =========================================================
+-- FINANCEIRO E PAGAMENTOS
+-- =========================================================
+CREATE TABLE financeiro (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    descricao VARCHAR(200) NOT NULL,
+    tipo ENUM('RECEITA', 'DESPESA') NOT NULL,
+    valor DECIMAL(10,2) NOT NULL,
+    data_vencimento DATE NOT NULL,
+    data_pagamento DATE,
+    status VARCHAR(30) DEFAULT 'Pendente',
+    
+    os_id INT NULL,
+    peca_id INT NULL,
+    gerente_id INT NULL,
+
+    CONSTRAINT fk_financeiro_os
+        FOREIGN KEY (os_id)
+        REFERENCES ordem_servico(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_financeiro_peca
+        FOREIGN KEY (peca_id)
+        REFERENCES peca(id)
+        ON DELETE SET NULL,
+
+    CONSTRAINT fk_financeiro_gerente
+        FOREIGN KEY (gerente_id)
+        REFERENCES gerente(id)
+        ON DELETE SET NULL
+);
+
+CREATE TABLE pagamento(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    valor DECIMAL(10,2) NOT NULL,
+    metodo_pagamento VARCHAR(50) NOT NULL,
+    data_pagamento DATE NOT NULL,
+    status_pagamento VARCHAR(30) NOT NULL,
+    financeiro_id INT NOT NULL,
+
+    CONSTRAINT fk_pagamento_financeiro
+        FOREIGN KEY(financeiro_id)
+        REFERENCES financeiro(id)
+        ON DELETE CASCADE
 );
 ```
 
