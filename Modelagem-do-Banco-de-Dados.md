@@ -396,6 +396,7 @@ CREATE TABLE pagamento(
         ON DELETE CASCADE
 );
 ```
+![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClasses.png)
 
 # Validação da Modelagem
 ## Revisão das 3 Formas Normais
