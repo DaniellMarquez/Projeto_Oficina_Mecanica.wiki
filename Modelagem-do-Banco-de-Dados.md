@@ -116,57 +116,14 @@ Uma ordem de serviço pode possuir vários serviços e um serviço pode estar pr
 
 ---
 
-## 3. Diagrama de Arquitetura de Dados
 
-```mermaid
-flowchart TD
-    subgraph Atores ["Atores & Cadastros Base"]
-        C[Cliente]
-        V[Veiculo]
-        F[Funcionario]
-    end
-
-    subgraph Operacao ["Núcleo Transacional (OS)"]
-        OS[Ordem_Servico]
-        PAG[Pagamento]
-    end
-
-    subgraph Relacoes ["Tabelas de Ligação (N:M)"]
-        OSP[os_pecas]
-        OSS[os_servicos]
-    end
-
-    subgraph Catalogos ["Itens de Estoque & Tabela de Preços"]
-        PEC[Peca]
-        SER[Servico]
-    end
-
-    %% Fluxo de Dependências limpo (Sem Cruzamentos)
-    C -->|1:N| V
-    V -->|1:N| OS
-    F -->|1:N| OS
-    
-    OS -->|1:1 UNIQUE| PAG
-    
-    OS -->|1:N| OSP
-    PEC -->|1:N| OSP
-    
-    OS -->|1:N| OSS
-    SER -->|1:N| OSS
-
-    %% Estilos visuais para a Wiki
-    style OS fill:#2a6f97,stroke:#014f86,stroke-width:2px,color:#fff
-    style PAG fill:#a1c181,stroke:#619b8a,stroke-width:2px,color:#333
-    style OSP fill:#f77f00,stroke:#d62828,stroke-width:1px,color:#fff
-    style OSS fill:#f77f00,stroke:#d62828,stroke-width:1px,color:#fff
-```
 
 ---
 
-## 4. Modelo Conceitual Lógico (DER)
+## 3. Modelo Conceitual Lógico (DER)
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/OficinaImg.png)
 
-##  5. Script DDL (MySQL) para Criação do Banco
+##  4. Script DDL (MySQL) para Criação do Banco
 
 O banco de dados foi estruturado usando o script SQL abaixo:
 
@@ -396,6 +353,7 @@ CREATE TABLE pagamento(
         ON DELETE CASCADE
 );
 ```
+## 5. Diagrama de Classes
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClasses.png)
 
 # Validação da Modelagem
