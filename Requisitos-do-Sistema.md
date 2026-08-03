@@ -55,7 +55,7 @@ O sistema deve manter uma taxa de disponibilidade de 99,5% durante o horário co
 
 ## Diagrama de Casos de Uso (UML / Mermaid)
 
-![Diagrama de Casos de Uso](https://raw.githubusercontent.com/DaniellMarquez/Projeto_Oficina_Mecanica/main/Assets/UMl.Png)
+![Diagrama de Casos de Uso](https://raw.githubusercontent.com/DaniellMarquez/Projeto_Oficina_Mecanica/main/Assets/UML.png)
 
 ---
 
@@ -100,3 +100,13 @@ O sistema deve manter uma taxa de disponibilidade de 99,5% durante o horário co
 * **UC08 – Processar Pagamento**
   * *Ator:* Operador Financeiro
   * *Descrição:* Confere o valor total automatizado (peças + mão de obra), registra a forma de pagamento (PIX, Cartão, Dinheiro) e finaliza o atendimento no caixa.
+#### Ações do Gerente Geral
+* **UC06 – Gerenciar Estoque de Peças**
+  * **Ator:** Gerente Geral / Mecânico
+  * **Descrição:** Controle completo de saldos, compras e valores do estoque.
+* **UC07 – Gerenciar Tabela de Serviços**
+  * **Ator:** Gerente Geral / Mecânico
+  * **Descrição:** Definição e atualização dos preços das mãos de obra.
+* **UC09 – Consultar Relatórios Gerenciais**
+  * **Ator:** Gerente Geral
+  * **Descrição:** Visualização do faturamento, fluxo de caixa e produtividade da oficina.
