@@ -20,14 +20,6 @@ O sistema possibilita:
 
 ---
 
-##  2. Tecnologias Utilizadas
-
-* **Backend:** Python e FastAPI
-* **Frontend:** HTML5, CSS3 e JavaScript
-* **Banco de Dados:** MySQL (v8.0+)
-
----
-
 ##  3. Telas Principais e Fluxos de Uso
 
 ### 3.1. Tela do Cliente
