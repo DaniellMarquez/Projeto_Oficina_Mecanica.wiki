@@ -20,22 +20,22 @@ O sistema possibilita:
 
 ---
 
-##  3. Telas Principais e Fluxos de Uso
+##  2. Telas Principais e Fluxos de Uso
 
-### 3.1. Tela do Cliente
+### 2.1. Tela do Cliente
 * Visualizar os veículos cadastrados sob sua propriedade;
 * Acompanhar o andamento de seus veículos na oficina;
 * Consultar o histórico de Ordens de Serviço e manutenções passadas;
 * Solicitar e acompanhar agendamentos de atendimento;
 * Consultar histórico e comprovantes de pagamentos.
 
-### 3.2. Tela do Mecânico (Equipe Técnica)
+### 2.2. Tela do Mecânico (Equipe Técnica)
 * Consultar as Ordens de Serviço atribuídas ao seu perfil técnico;
 * Registrar diagnósticos, descrições técnicas e observações do serviço;
 * Vincular peças consumidas do estoque e serviços executados na OS;
 * Alterar o status do atendimento para "Aguardando Pagamento" após concluir a manutenção.
 
-### 3.3. Tela do Operador Financeiro (Caixa / Cobrança)
+### 2.3. Tela do Operador Financeiro (Caixa / Cobrança)
 * Listar Ordens de Serviço que estão com a manutenção concluída e aguardam acerto;
 * Conferir o somatório automático do valor total (mão de obra + peças);
 * Registrar o pagamento (PIX, Cartão de Crédito, Cartão de Débito, Dinheiro);
@@ -43,18 +43,18 @@ O sistema possibilita:
 * Emitir o comprovante para o cliente e alterar o status da OS para "Finalizada/Paga";
 * Acompanhar o fluxo de caixa diário.
 
-### 3.4. Tela de Veículos
+### 2.4. Tela de Veículos
 * Cadastrar novos veículos associando-os aos seus donos;
 * Consultar informações de chassi, placa, marca, modelo e ano;
 * Visualizar o histórico técnico e agendamentos vinculados.
 
-### 3.5. Tela de Ordem de Serviço
+### 2.5. Tela de Ordem de Serviço
 * Abertura de novos atendimentos;
 * Registro de datas de abertura e fechamento;
 * Acompanhamento de status (Em Aberto, Em Execução, Aguardando Pagamento, Finalizada);
 * Atribuição de mecânicos, peças e serviços com cálculo automatizado em tempo real.
 
-### 3.6. Tela de Estoque
+### 2.6. Tela de Estoque
 * Cadastro de peças e componentes;
 * Monitoramento de saldos de estoque e preços (custo e venda);
 * Histórico de consumo por Ordens de Serviço.
@@ -62,7 +62,7 @@ O sistema possibilita:
 ---
 
 
-## 2. Definição das Chaves e Relacionamentos
+## 3. Definição das Chaves e Relacionamentos
 
 ### Cliente possui Veiculo:
 * **PK:** cliente.id
@@ -112,10 +112,10 @@ Uma ordem de serviço pode possuir vários serviços e um serviço pode estar pr
 
 ---
 
-## 3. Modelo Conceitual Lógico (DER)
+## 4. Modelo Conceitual Lógico (DER)
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/OficinaImg.png)
 
-##  4. Script DDL (MySQL) para Criação do Banco
+##  5. Script DDL (MySQL) para Criação do Banco
 
 O banco de dados foi estruturado usando o script SQL abaixo:
 
@@ -345,7 +345,7 @@ CREATE TABLE pagamento(
         ON DELETE CASCADE
 );
 ```
-## 5. Diagrama de Classes
+## 6. Diagrama de Classes
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClasses.png)
 
 # Validação da Modelagem
