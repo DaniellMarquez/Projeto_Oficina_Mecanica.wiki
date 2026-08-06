@@ -1,11 +1,11 @@
-#  VibeMechanics
+# VibeMechanics
 
-##  1. Apresentação e Objetivo do Sistema
+## 1. Apresentação e Objetivo do Sistema
 
 O objetivo do VibeMechanics é oferecer uma solução integrada para organizar e automatizar a rotina de uma oficina mecânica.
 
 O sistema possibilita:
-* Cadastrar colaboradores, separando suas atribuições entre área técnica (**Mecânicos**), suporte administrativo (**Funcionários**) e caixa (**Operadores Financeiros**);
+* Cadastrar colaboradores, separando suas atribuições entre área técnica (Mecânicos), suporte administrativo (Funcionários) e gestão (Gerentes);
 * Cadastrar clientes e vincular um ou mais veículos aos seus respectivos proprietários;
 * Armazenar dados completos dos veículos (chassi, placa, marca, modelo e ano);
 * Manter um catálogo de serviços prestados com valores de mão de obra tabelados;
@@ -20,22 +20,30 @@ O sistema possibilita:
 
 ---
 
-##  2. Telas Principais e Fluxos de Uso
+## 2. Tecnologias Utilizadas
 
-### 2.1. Tela do Cliente
+* **Backend:** Python e FastAPI
+* **Frontend:** HTML5, CSS3 e JavaScript
+* **Banco de Dados:** MySQL (v8.0+)
+
+---
+
+## 3. Telas Principais e Fluxos de Uso
+
+### 3.1. Tela do Cliente
 * Visualizar os veículos cadastrados sob sua propriedade;
 * Acompanhar o andamento de seus veículos na oficina;
 * Consultar o histórico de Ordens de Serviço e manutenções passadas;
 * Solicitar e acompanhar agendamentos de atendimento;
 * Consultar histórico e comprovantes de pagamentos.
 
-### 2.2. Tela do Mecânico (Equipe Técnica)
+### 3.2. Tela do Mecânico (Equipe Técnica)
 * Consultar as Ordens de Serviço atribuídas ao seu perfil técnico;
 * Registrar diagnósticos, descrições técnicas e observações do serviço;
 * Vincular peças consumidas do estoque e serviços executados na OS;
 * Alterar o status do atendimento para "Aguardando Pagamento" após concluir a manutenção.
 
-### 2.3. Tela do Operador Financeiro (Caixa / Cobrança)
+### 3.3. Tela do Operador Financeiro (Caixa / Cobrança)
 * Listar Ordens de Serviço que estão com a manutenção concluída e aguardam acerto;
 * Conferir o somatório automático do valor total (mão de obra + peças);
 * Registrar o pagamento (PIX, Cartão de Crédito, Cartão de Débito, Dinheiro);
@@ -43,68 +51,67 @@ O sistema possibilita:
 * Emitir o comprovante para o cliente e alterar o status da OS para "Finalizada/Paga";
 * Acompanhar o fluxo de caixa diário.
 
-### 2.4. Tela de Veículos
+### 3.4. Tela de Veículos
 * Cadastrar novos veículos associando-os aos seus donos;
 * Consultar informações de chassi, placa, marca, modelo e ano;
 * Visualizar o histórico técnico e agendamentos vinculados.
 
-### 2.5. Tela de Ordem de Serviço
+### 3.5. Tela de Ordem de Serviço
 * Abertura de novos atendimentos;
 * Registro de datas de abertura e fechamento;
 * Acompanhamento de status (Em Aberto, Em Execução, Aguardando Pagamento, Finalizada);
 * Atribuição de mecânicos, peças e serviços com cálculo automatizado em tempo real.
 
-### 2.6. Tela de Estoque
+### 3.6. Tela de Estoque
 * Cadastro de peças e componentes;
 * Monitoramento de saldos de estoque e preços (custo e venda);
 * Histórico de consumo por Ordens de Serviço.
 
 ---
 
+## 4. Definição das Chaves e Relacionamentos
 
-## 3. Definição das Chaves e Relacionamentos
+* **Cliente possui Veiculo:**
+  * **PK:** `cliente.id`
+  * **FK:** `veiculo.cliente_id` (aponta para `cliente.id`)
+  * **Relacionamento:** 1:N. Um cliente pode possuir vários veículos, mas cada veículo pertence a apenas um cliente.
 
-### Cliente possui Veiculo:
-* **PK:** cliente.id
-* **FK:** veiculo.cliente_id (aponta para `cliente.id`)
-* **Relacionamento:** 1:N
-Um cliente pode possuir vários veículos, mas cada veículo pertence a apenas um cliente.
+* **Veiculo possui Agendamento:**
+  * **PK:** `veiculo.chassi`
+  * **FK:** `agendamento.veiculo_chassi` (aponta para `veiculo.chassi`)
+  * **Relacionamento:** 1:N. Um veículo pode possuir vários agendamentos, mas cada agendamento pertence a um único veículo.
 
-### Veiculo recebe Ordem_Servico:
-* **PK:** veiculo.chassi
-* **FK:** ordem_servico.veiculo_chassi (aponta para `veiculo.chassi`)
-* **Relacionamento:** 1:N
-Um veículo pode possuir várias ordens de serviço, mas cada ordem pertence a um único veículo.
+* **Veiculo recebe Ordem_Servico:**
+  * **PK:** `veiculo.chassi`
+  * **FK:** `ordem_servico.veiculo_chassi` (aponta para `veiculo.chassi`)
+  * **Relacionamento:** 1:N. Um veículo pode possuir várias ordens de serviço, mas cada ordem pertence a um único veículo.
 
-### Funcionario executa Ordem_Servico:
-* **PK:** funcionario.id
-* **FK:** ordem_servico.funcionario_id (aponta para `funcionario.id`)
-* **Relacionamento:** 1:N
-Um funcionário pode ser responsável por várias ordens de serviço, mas uma ordem possui apenas um responsável.
+* **Funcionario, Gerente e Mecanico gerenciam Ordem_Servico:**
+  * **FK 1:** `ordem_servico.funcionario_id` (aponta para `funcionario.id`)
+  * **FK 2:** `ordem_servico.gerente_id` (aponta para `gerente.id`)
+  * **FK 3:** `ordem_servico.mecanico_id` (aponta para `mecanico.id`)
+  * **Relacionamento:** 1:N. Colaboradores podem estar vinculados a várias ordens de serviço.
 
-### Veiculo possui Agendamento:
-* **PK:** veiculo.chassi
-* **FK:** agendamento.veiculo_chassi (aponta para `veiculo.chassi`)
-* **Relacionamento:** 1:N
-Um veículo pode possuir vários agendamentos, mas cada agendamento pertence a um único veículo.
+* **Ordem_Servico utiliza Peca (via os_pecas):**
+  * **FK 1:** `os_pecas.os_id` (aponta para `ordem_servico.id`)
+  * **FK 2:** `os_pecas.peca_id` (aponta para `peca.id`)
+  * **Relacionamento:** N:N. Uma ordem de serviço pode utilizar várias peças e uma peça pode ser utilizada em várias ordens de serviço.
 
-### Ordem_Servico possui Pagamento:
-* **PK:** pagamento.id
-* **FK:** pagamento.os_id (aponta para `ordem_servico.id`)
-* **Relacionamento:** 1:1
-Cada ordem de serviço possui um único pagamento, garantido pela restrição UNIQUE em os_id.
+* **Ordem_Servico contém Servico (via os_servicos):**
+  * **FK 1:** `os_servicos.os_id` (aponta para `ordem_servico.id`)
+  * **FK 2:** `os_servicos.servico_id` (aponta para `servico.id`)
+  * **FK 3:** `os_servicos.mecanico_id` (aponta para `mecanico.id`)
+  * **Relacionamento:** N:N. Uma ordem de serviço pode possuir vários serviços e um serviço pode estar presente em várias ordens de serviço.
 
-### Ordem_Servico utiliza Peca (via `os_pecas`):
-* **FK 1:** os_pecas.os_id (aponta para `ordem_servico.id`)
-* **FK 2:** os_pecas.peca_id (aponta para `peca.id`)
-* **Relacionamento:** N:N
-Uma ordem de serviço pode utilizar várias peças e uma peça pode ser utilizada em várias ordens de serviço.
+* **Ordem_Servico possui lancamento Financeiro:**
+  * **PK:** `ordem_servico.id`
+  * **FK:** `financeiro.os_id` (aponta para `ordem_servico.id`)
+  * **Relacionamento:** 1:N. Uma ordem de serviço gera lançamentos na tabela financeira.
 
-### Ordem_Servico contém Servico (via `os_servicos`):
-* **FK 1:** os_servicos.os_id (aponta para `ordem_servico.id`)
-* **FK 2:** os_servicos.servico_id (aponta para `servico.id`)
-* **Relacionamento:** N:N
-Uma ordem de serviço pode possuir vários serviços e um serviço pode estar presente em várias ordens de serviço.
+* **Financeiro possui Pagamento:**
+  * **PK:** `financeiro.id`
+  * **FK:** `pagamento.financeiro_id` (aponta para `financeiro.id`)
+  * **Relacionamento:** 1:N. Um registro financeiro pode possuir pagamentos associados.
 
 ---
 
@@ -113,21 +120,18 @@ Uma ordem de serviço pode possuir vários serviços e um serviço pode estar pr
 ---
 
 ## 4. Modelo Conceitual Lógico (DER)
-![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/OficinaImg.png)
+![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DerOficial.png)
 
 ##  5. Script DDL (MySQL) para Criação do Banco
 
 O banco de dados foi estruturado usando o script SQL abaixo:
+## 6. Script DDL (MySQL) para Criação do Banco
 
 ```sql
--- CRIAÇÃO DO BANCO
-
 CREATE DATABASE IF NOT EXISTS Oficina;
 USE Oficina;
 
--- =========================================================
 -- CLIENTE
--- =========================================================
 CREATE TABLE cliente(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -136,11 +140,7 @@ CREATE TABLE cliente(
     senha VARCHAR(255) NOT NULL
 );
 
--- =========================================================
 -- FUNCIONÁRIOS / GERENTE / MECÂNICOS
--- =========================================================
-
--- Tabela para Gerentes (Gestão Geral da Oficina)
 CREATE TABLE gerente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -151,7 +151,6 @@ CREATE TABLE gerente (
     nivel_permissao VARCHAR(50) DEFAULT 'GERENTE_GERAL'
 );
 
--- Tabela para a equipe técnica (Mecânicos)
 CREATE TABLE mecanico (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -162,7 +161,6 @@ CREATE TABLE mecanico (
     senha VARCHAR(255) NOT NULL
 );
 
--- Tabela para os demais funcionários (Administrativo / Recepção)
 CREATE TABLE funcionario (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -175,9 +173,7 @@ CREATE TABLE funcionario (
     senha VARCHAR(255) NOT NULL
 );
 
--- =========================================================
 -- VEÍCULO E CATÁLOGOS
--- =========================================================
 CREATE TABLE veiculo(
     chassi VARCHAR(30) PRIMARY KEY,
     placa VARCHAR(10) UNIQUE NOT NULL,
@@ -208,9 +204,7 @@ CREATE TABLE peca(
     quantidade_estoque INT DEFAULT 0
 );
 
--- =========================================================
 -- AGENDAMENTO E ORDEM DE SERVIÇO
--- =========================================================
 CREATE TABLE agendamento(
     id INT AUTO_INCREMENT PRIMARY KEY,
     veiculo_chassi VARCHAR(30) NOT NULL,
@@ -232,9 +226,9 @@ CREATE TABLE ordem_servico(
     valor_total DECIMAL(10,2) DEFAULT 0,
     observacoes VARCHAR(300),
     veiculo_chassi VARCHAR(30),
-    funcionario_id INT, -- Atendente / Recepcionista que abriu a OS
-    gerente_id INT NULL, -- Gerente responsável pela aprovação
-    mecanico_id INT NULL, -- Mecânico responsável principal
+    funcionario_id INT,
+    gerente_id INT NULL,
+    mecanico_id INT NULL,
 
     CONSTRAINT fk_os_veiculo
         FOREIGN KEY(veiculo_chassi)
@@ -257,7 +251,6 @@ CREATE TABLE ordem_servico(
         ON DELETE SET NULL
 );
 
--- PEÇAS UTILIZADAS EM CADA OS
 CREATE TABLE os_pecas(
     os_id INT,
     peca_id INT,
@@ -276,7 +269,6 @@ CREATE TABLE os_pecas(
         REFERENCES peca(id)
 );
 
--- SERVIÇOS REALIZADOS EM CADA OS (vinculado também ao mecânico que executou a tarefa)
 CREATE TABLE os_servicos(
     os_id INT,
     servico_id INT,
@@ -299,9 +291,7 @@ CREATE TABLE os_servicos(
         ON DELETE SET NULL
 );
 
--- =========================================================
 -- FINANCEIRO E PAGAMENTOS
--- =========================================================
 CREATE TABLE financeiro (
     id INT AUTO_INCREMENT PRIMARY KEY,
     descricao VARCHAR(200) NOT NULL,
@@ -346,7 +336,7 @@ CREATE TABLE pagamento(
 );
 ```
 ## 6. Diagrama de Classes
-![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClasses.png)
+![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClassesOfc.png)
 
 # Validação da Modelagem
 ## Revisão das 3 Formas Normais
