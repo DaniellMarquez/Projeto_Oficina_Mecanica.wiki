@@ -131,7 +131,9 @@ O banco de dados foi estruturado usando o script SQL abaixo:
 CREATE DATABASE IF NOT EXISTS Oficina;
 USE Oficina;
 
+-- =========================================================
 -- CLIENTE
+-- =========================================================
 CREATE TABLE cliente(
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -139,8 +141,13 @@ CREATE TABLE cliente(
     email VARCHAR(100) UNIQUE NOT NULL,
     senha VARCHAR(255) NOT NULL
 );
+ ALTER TABLE cliente ADD COLUMN telefone VARCHAR(20);
 
+-- =========================================================
 -- FUNCIONÁRIOS / GERENTE / MECÂNICOS
+-- =========================================================
+
+-- Tabela para Gerentes (Gestão Geral da Oficina)
 CREATE TABLE gerente (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -151,6 +158,7 @@ CREATE TABLE gerente (
     nivel_permissao VARCHAR(50) DEFAULT 'GERENTE_GERAL'
 );
 
+-- Tabela para a equipe técnica (Mecânicos)
 CREATE TABLE mecanico (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -161,6 +169,7 @@ CREATE TABLE mecanico (
     senha VARCHAR(255) NOT NULL
 );
 
+-- Tabela para os demais funcionários (Administrativo / Recepção)
 CREATE TABLE funcionario (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
@@ -173,7 +182,9 @@ CREATE TABLE funcionario (
     senha VARCHAR(255) NOT NULL
 );
 
+-- =========================================================
 -- VEÍCULO E CATÁLOGOS
+-- =========================================================
 CREATE TABLE veiculo(
     chassi VARCHAR(30) PRIMARY KEY,
     placa VARCHAR(10) UNIQUE NOT NULL,
@@ -204,7 +215,9 @@ CREATE TABLE peca(
     quantidade_estoque INT DEFAULT 0
 );
 
+-- =========================================================
 -- AGENDAMENTO E ORDEM DE SERVIÇO
+-- =========================================================
 CREATE TABLE agendamento(
     id INT AUTO_INCREMENT PRIMARY KEY,
     veiculo_chassi VARCHAR(30) NOT NULL,
@@ -226,9 +239,9 @@ CREATE TABLE ordem_servico(
     valor_total DECIMAL(10,2) DEFAULT 0,
     observacoes VARCHAR(300),
     veiculo_chassi VARCHAR(30),
-    funcionario_id INT,
-    gerente_id INT NULL,
-    mecanico_id INT NULL,
+    funcionario_id INT, -- Atendente / Recepcionista que abriu a OS
+    gerente_id INT NULL, -- Gerente responsável pela aprovação
+    mecanico_id INT NULL, -- Mecânico responsável principal
 
     CONSTRAINT fk_os_veiculo
         FOREIGN KEY(veiculo_chassi)
@@ -251,6 +264,7 @@ CREATE TABLE ordem_servico(
         ON DELETE SET NULL
 );
 
+-- PEÇAS UTILIZADAS EM CADA OS
 CREATE TABLE os_pecas(
     os_id INT,
     peca_id INT,
@@ -269,6 +283,7 @@ CREATE TABLE os_pecas(
         REFERENCES peca(id)
 );
 
+-- SERVIÇOS REALIZADOS EM CADA OS (vinculado também ao mecânico que executou a tarefa)
 CREATE TABLE os_servicos(
     os_id INT,
     servico_id INT,
@@ -291,7 +306,9 @@ CREATE TABLE os_servicos(
         ON DELETE SET NULL
 );
 
+-- =========================================================
 -- FINANCEIRO E PAGAMENTOS
+-- =========================================================
 CREATE TABLE financeiro (
     id INT AUTO_INCREMENT PRIMARY KEY,
     descricao VARCHAR(200) NOT NULL,
@@ -334,6 +351,7 @@ CREATE TABLE pagamento(
         REFERENCES financeiro(id)
         ON DELETE CASCADE
 );
+SELECT id, nome, senha FROM cliente;
 ```
 ## 6. Diagrama de Classes
 ![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClassesOfc.png)
