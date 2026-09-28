@@ -120,7 +120,7 @@ O sistema possibilita:
 ---
 
 ## 4. Modelo Conceitual Lógico (DER)
-![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DerOficial.png)
+![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaEntidade.png)
 
 ##  5. Script DDL (MySQL) para Criação do Banco
 
@@ -354,7 +354,7 @@ CREATE TABLE pagamento(
 SELECT id, nome, senha FROM cliente;
 ```
 ## 6. Diagrama de Classes
-![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaClassesOfc.png)
+![Diagrama Oficina](https://github.com/DaniellMarquez/Projeto_Oficina_Mecanica/blob/main/Assets/DiagramaDeClasses.png)
 
 # Validação da Modelagem
 ## Revisão das 3 Formas Normais
